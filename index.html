@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SENOTAKU EDITS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:url("bg.jpg") center/cover fixed no-repeat;
+color:white;
+overflow-x:hidden;
+}
+
+/* OVERLAY */
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+z-index:-5;
+}
+
+/* LOGO RAIN */
+
+.falling-logos{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-4;
+}
+
+.falling-logos img{
+position:absolute;
+width:50px;
+opacity:.25;
+filter:drop-shadow(0 0 10px #6ecbff);
+animation:rain linear infinite;
+}
+
+@keyframes rain{
+0%{transform:translateY(-120px);}
+100%{transform:translateY(110vh);}
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:14px 25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.9);
+z-index:1000;
+}
+
+.logo{
+color:#6ecbff;
+font-size:1.6rem;
+font-weight:700;
+text-shadow:0 0 15px #6ecbff;
+}
+
+.menu{
+display:flex;
+gap:18px;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+padding:6px 14px;
+border-radius:20px;
+transition:.3s;
+}
+
+.menu a.active,
+.menu a:hover{
+background:#6ecbff;
+color:black;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding-top:100px;
+}
+
+.image-box{
+width:220px;
+height:220px;
+border-radius:50%;
+overflow:hidden;
+box-shadow:0 0 50px #6ecbff;
+margin-bottom:15px;
+}
+
+.image-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+#name{
+font-size:2.6rem;
+letter-spacing:3px;
+text-shadow:0 0 25px #6ecbff;
+}
+
+#line{color:#6ecbff;}
+
+
+/* BOOK */
+
+.book{
+margin:60px auto;
+width:90%;
+max-width:520px;
+aspect-ratio:16/9;
+perspective:1500px;
+position:relative;
+background:black;
+border-radius:8px;
+padding:6px;
+}
+
+.page{
+position:absolute;
+inset:6px;
+border-radius:6px;
+overflow:hidden;
+transform-origin:left;
+transform-style:preserve-3d;
+transition:transform 1s ease;
+background:black;
+}
+
+.page img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+#page1{z-index:2;}
+#page2{z-index:1;}
+
+.page.flipped{
+transform:rotateY(-180deg);
+}
+
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+max-width:1200px;
+margin:auto;
+padding:60px 15px;
+}
+
+@media(min-width:768px){
+.grid{grid-template-columns:repeat(3,1fr);}
+}
+
+.card{
+border-radius:12px;
+overflow:hidden;
+cursor:pointer;
+box-shadow:0 0 15px rgba(90,180,255,.4);
+transition:.4s;
+background:black;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 40px #6ecbff;
+}
+
+.card img{
+width:100%;
+display:block;
+}
+
+
+/* MODAL */
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.98);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:20px;
+}
+
+.modal.active{
+display:flex;
+}
+
+.modal-content{
+position:relative;
+max-width:95vw;
+max-height:95vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.modal img{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+border-radius:10px;
+box-shadow:0 0 40px #6ecbff;
+}
+
+
+/* CLOSE */
+
+.close-btn{
+position:absolute;
+top:-15px;
+right:-15px;
+width:42px;
+height:42px;
+border-radius:50%;
+background:black;
+color:#6ecbff;
+font-size:22px;
+border:2px solid #6ecbff;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+box-shadow:0 0 20px #6ecbff;
+}
+
+
+/* ABOUT */
+
+.about{
+text-align:center;
+padding:60px 15px;
+}
+
+.about-social{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-top:20px;
+}
+
+.about-social a{
+font-size:28px;
+color:#6ecbff;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="overlay"></div>
+
+<audio id="bgm" src="music.mp3" loop></audio>
+
+
+<!-- LOGO RAIN -->
+
+<div class="falling-logos">
+
+<img src="logo1.jpg" style="left:5%;animation-duration:28s;">
+<img src="logo2.jpg" style="left:18%;animation-duration:25s;">
+<img src="logo3.jpg" style="left:32%;animation-duration:30s;">
+<img src="logo4.jpg" style="left:48%;animation-duration:27s;">
+<img src="logo5.jpg" style="left:64%;animation-duration:32s;">
+<img src="logo6.jpg" style="left:80%;animation-duration:29s;">
+
+</div>
+
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">SENOTAKU EDITS</div>
+
+<div class="menu">
+<a href="#home" class="active">Home</a>
+<a href="#work">Work</a>
+<a href="#about">About</a>
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="image-box">
+<img src="profile.png">
+</div>
+
+<h1 id="name">SENOTAKU EDITS</h1>
+
+<p id="line">Professional Thumbnail Designer</p>
+
+<p style="color:#aaa;font-size:.9rem;">
+🎵 Tap background to play / pause
+</p>
+
+</section>
+
+
+<!-- BOOK -->
+
+<section>
+
+<div class="book" id="book">
+
+<div class="page" id="page1">
+<img src="about1.jpg">
+</div>
+
+<div class="page" id="page2">
+<img src="about2.jpg">
+</div>
+
+</div>
+
+<p style="text-align:center;color:#aaa;">
+⬅️ Swipe pages ➡️
+</p>
+
+</section>
+
+
+<!-- WORK -->
+
+<section id="work">
+
+<h2 style="text-align:center;color:#6ecbff;">My Thumbnails</h2>
+
+<div class="grid">
+
+<div class="card"><img src="thumb1.jpg"></div>
+<div class="card"><img src="thumb2.jpg"></div>
+<div class="card"><img src="thumb3.jpg"></div>
+<div class="card"><img src="thumb4.jpg"></div>
+<div class="card"><img src="thumb5.jpg"></div>
+
+<div class="card"><img src="thumb6.jpg"></div>
+<div class="card"><img src="thumb7.jpg"></div>
+<div class="card"><img src="thumb8.jpg"></div>
+<div class="card"><img src="thumb9.jpg"></div>
+<div class="card"><img src="thumb10.jpg"></div>
+
+<div class="card"><img src="thumb11.jpg"></div>
+<div class="card"><img src="thumb12.jpg"></div>
+<div class="card"><img src="thumb13.jpg"></div>
+<div class="card"><img src="thumb14.jpg"></div>
+<div class="card"><img src="thumb15.jpg"></div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<h2 style="color:#6ecbff;">About</h2>
+
+<p>I am SENOTAKU EDITS, professional thumbnail designer.</p>
+
+<div class="about-social">
+
+<a href="https://instagram.com/senotaq" target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+<a href="mailto:nothingtheory2@gmail.com">
+<i class="fas fa-envelope"></i>
+</a>
+
+</div>
+
+</section>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<div class="close-btn" id="closeBtn">✕</div>
+
+<img id="modalImg">
+
+</div>
+
+</div>
+
+
+<script>
+
+/* MUSIC */
+
+const bgm=document.getElementById("bgm");
+let lastTap=0,started=false;
+
+document.body.addEventListener("click",e=>{
+
+if(e.target.closest("nav,.card,.about,.book,img,a,h1,p,.modal"))return;
+
+const now=Date.now();
+
+if(now-lastTap<400){
+bgm.pause();
+}else{
+bgm.play();
+started=true;
+}
+
+lastTap=now;
+});
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden) bgm.pause();
+else if(started) bgm.play();
+});
+
+
+/* BOOK SWIPE */
+
+const book=document.getElementById("book");
+const page1=document.getElementById("page1");
+
+let startX=0,endX=0;
+let flipped=false;
+
+book.addEventListener("touchstart",e=>{
+startX=e.touches[0].clientX;
+});
+
+book.addEventListener("touchend",e=>{
+endX=e.changedTouches[0].clientX;
+handleBook();
+});
+
+function handleBook(){
+
+let diff=startX-endX;
+
+if(diff>50 && !flipped){
+page1.classList.add("flipped");
+flipped=true;
+}
+
+if(diff<-50 && flipped){
+page1.classList.remove("flipped");
+flipped=false;
+}
+
+}
+
+
+/* MODAL */
+
+const modal=document.getElementById("modal");
+const modalImg=document.getElementById("modalImg");
+const closeBtn=document.getElementById("closeBtn");
+
+const images=[...document.querySelectorAll(".card img")];
+
+let currentIndex=0;
+
+images.forEach((img,i)=>{
+
+img.onclick=()=>{
+
+currentIndex=i;
+modal.classList.add("active");
+modalImg.src=images[i].src;
+
+};
+
+});
+
+closeBtn.onclick=()=>{
+modal.classList.remove("active");
+};
+
+
+let sX=0,eX=0;
+
+modal.addEventListener("touchstart",e=>{
+sX=e.touches[0].clientX;
+});
+
+modal.addEventListener("touchend",e=>{
+eX=e.changedTouches[0].clientX;
+handleSwipe();
+});
+
+function handleSwipe(){
+
+let diff=sX-eX;
+
+if(diff>50) next();
+if(diff<-50) prev();
+
+}
+
+function next(){
+currentIndex=(currentIndex+1)%images.length;
+modalImg.src=images[currentIndex].src;
+}
+
+function prev(){
+currentIndex=(currentIndex-1+images.length)%images.length;
+modalImg.src=images[currentIndex].src;
+}
+
+</script>
+
+</body>
+</html>
